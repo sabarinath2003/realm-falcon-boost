@@ -1,0 +1,159 @@
+{
+  "tokens": {
+    "colors": {
+      "accent": "#FAB005",
+      "primary": "#1976D2",
+      "scheme": "light",
+      "secondary": "#4CAF50"
+    },
+    "typography": {
+      "fontFamily": "Inter, Roboto, sans-serif",
+      "fontType": "sans-serif"
+    },
+    "radii": {
+      "default": "md (8px)",
+      "full": "9999px",
+      "lg": "1rem",
+      "sm": "0.25rem"
+    },
+    "shadows": {
+      "default": "md shadow (0 4px 16px rgb(0 0 0 / 9%))",
+      "lg": "0 8px 24px rgba(0,0,0,0.2)",
+      "md": "0 4px 12px rgba(0,0,0,0.15)",
+      "sm": "0 1px 3px rgba(0,0,0,0.1)"
+    },
+    "spacing": {
+      "2xl": "6rem",
+      "lg": "2rem",
+      "md": "1rem",
+      "sm": "0.5rem",
+      "xl": "4rem",
+      "xs": "0.25rem"
+    }
+  },
+  "shared_components": [
+    {
+      "name": "Header",
+      "path": "src/components/Header.jsx",
+      "purpose": "Navigation, auth controls, branding.",
+      "props": []
+    },
+    {
+      "name": "Footer",
+      "path": "src/components/Footer.jsx",
+      "purpose": "Site information and policy links.",
+      "props": []
+    },
+    {
+      "name": "AttendanceSummaryStrip",
+      "path": "src/components/AttendanceSummaryStrip.jsx",
+      "purpose": "Display daily attendance statistics and backup status.",
+      "props": [
+        "today",
+        "total_students",
+        "present_count",
+        "absent_count",
+        "last_backup_date"
+      ]
+    },
+    {
+      "name": "RoomAttendanceGrid",
+      "path": "src/components/RoomAttendanceGrid.jsx",
+      "purpose": "Visualize all rooms and their students' attendance. Direct marking of status.",
+      "props": [
+        "rooms",
+        "students",
+        "attendance_today"
+      ]
+    },
+    {
+      "name": "AttendanceActionBar",
+      "path": "src/components/AttendanceActionBar.jsx",
+      "purpose": "Facilitate bulk save and backup actions for attendance data.",
+      "props": [
+        "onSave",
+        "onBackup",
+        "isSaving",
+        "isBackupLoading"
+      ]
+    },
+    {
+      "name": "StudentFormModal",
+      "path": "src/components/StudentFormModal.jsx",
+      "purpose": "Add a single student manually to the hostel roster.",
+      "props": [
+        "open",
+        "onClose",
+        "onSubmit"
+      ]
+    },
+    {
+      "name": "StudentRowActions",
+      "path": "src/components/StudentRowActions.jsx",
+      "purpose": "Allow deleting a single student record.",
+      "props": [
+        "student_id",
+        "onDelete"
+      ]
+    },
+    {
+      "name": "BulkImportModal",
+      "path": "src/components/BulkImportModal.jsx",
+      "purpose": "Allow uploading an Excel/CSV file to import multiple students.",
+      "props": [
+        "open",
+        "onClose",
+        "onImport"
+      ]
+    },
+    {
+      "name": "BackupStatusBanner",
+      "path": "src/components/BackupStatusBanner.jsx",
+      "purpose": "Surface backup health and status to admins.",
+      "props": [
+        "last_backup_date",
+        "show"
+      ]
+    },
+    {
+      "name": "LoginModal",
+      "path": "src/components/LoginModal.jsx",
+      "purpose": "Facilitate user login for authenticated dashboard usage.",
+      "props": [
+        "open",
+        "onClose",
+        "onSubmit"
+      ]
+    },
+    {
+      "name": "SignupModal",
+      "path": "src/components/SignupModal.jsx",
+      "purpose": "Allow new admins to sign up and access the application.",
+      "props": [
+        "open",
+        "onClose",
+        "onSubmit"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "Home",
+      "route": "/",
+      "file": "src/pages/Home.jsx",
+      "uses": [
+        "Header",
+        "Footer",
+        "AttendanceSummaryStrip",
+        "RoomAttendanceGrid",
+        "AttendanceActionBar",
+        "StudentFormModal",
+        "BulkImportModal",
+        "BackupStatusBanner",
+        "LoginModal",
+        "SignupModal"
+      ]
+    }
+  ],
+  "notes": "Design DNA: Modern admin: Inter/Roboto, 8px spacing grid, bold accent colors (amber, blue, green), all interactive elements pill-shaped or with smooth radius, subtle card shadows, clear hierarchy, minimal iconography, modals with fade/slide transitions, high contrast on buttons, cards, and status chips. Header/footer always visible, sticky header. Section headings use semi-bold, grid sections with clear 1px border between rooms, clean mobile collapse. Information density prioritized without clutter. Pill buttons and chips everywhere for actions and status indicators. Consistent 8/16/24 px spacing for all margins/paddings.. Animation: framer-motion fade/slide for modals and action bars, quick spring for interaction. Interaction: high-contrast focus, hover color transitions, tooltips on actions, modals accessible (tab traps, escape closes).. Color scheme: light."
+}
